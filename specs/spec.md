@@ -80,12 +80,22 @@ Invalid input never crashes the page and never shows `NaN`: results hide and an 
 
 ### Interface contract
 
-The functions `src/lib/` must export. Bodies are yours to write; see T7 if you'd rather design these yourself.
+What each file in `src/lib/` exports. Signatures are designed per task (T7); a module's block is filled in when its task starts.
 
 ```ts
-type Unit = "km" | "mi";
+
+
+//units.ts - all distances in km
+FIVE_KM: number             // 5
+TEN_KM: number              // 10
+HALF_MARATHON_KM: number    // 21.0975
+MARATHON_KM: number         // 42.195
+KM_PER_MILE: number         // 1.609344
+convertKmToMile(kilmeters: number) : number
+convertMileToKm(miles: number) : number
 
 // time.ts
+type Unit = "km" | "mi";
 parseTime(h: number, m: number, s: number): number          // → seconds
 formatDuration(seconds: number): string                      // "h:mm:ss" or "mm:ss"
 formatPace(secondsPerKm: number, unit: Unit): string         // "m:ss /mi"
