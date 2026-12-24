@@ -96,7 +96,7 @@ convertMileToKm(miles: number) : number
 
 // time.ts
 type Unit = "km" | "mi";
-parseTime(h: number, m: number, s: number): number          // → seconds
+parseTime(h: number, m: number, s: number): number           // → seconds
 formatDuration(seconds: number): string                      // "h:mm:ss" or "mm:ss"
 formatPace(secondsPerKm: number, unit: Unit): string         // "m:ss /mi"
 
