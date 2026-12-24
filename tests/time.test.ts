@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { parseTime } from "../src/lib/time";
+import { parseTime, formatDuration } from "../src/lib/time";
 
 describe("parseTime", () => {
   it("converts 28 minutes to 1680 seconds", () => {
@@ -16,5 +16,24 @@ describe("parseTime", () => {
 describe("parseTime", () => {
   it("0 test", () => {
     expect(parseTime(0, 0, 0)).toBe(0);
+  });
+});
+
+// Testing formatDuration
+describe("formatDuration", () => {
+  it("convert 1680 seconds to 28:00", () => {
+    expect(formatDuration(1680)).toBe("28:00");
+  });
+});
+
+describe("formatDuration", () => {
+  it("convert 303 seconds to 5:03", () => {
+    expect(formatDuration(303)).toBe("5:03");
+  });
+});
+
+describe("formatDuration", () => {
+  it("convert 59.6 seconds to 1:00", () => {
+    expect(formatDuration(59.6)).toBe("1:00");
   });
 });
