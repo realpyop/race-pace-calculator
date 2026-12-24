@@ -3,12 +3,19 @@ export function parseTime(hours: number, minutes: number, seconds: number): numb
 }
 
 export function formatDuration(totalSeconds: number): string {
-  totalSeconds = Math.round(totalSeconds);
-  let minutes = String(Math.floor(totalSeconds / 60));
-  let seconds = String(totalSeconds % 60);
+  const rounded = Math.round(totalSeconds);
+  const hours = Math.floor(rounded / 3600);
+  const leftover = rounded % 3600;
+  const minutes = Math.floor(leftover / 60);
+  const seconds = rounded % 60;
 
-  // Padding 0
-  seconds = String(seconds).padStart(2, "0");
+  // Padding "0"
+  const paddedSeconds = String(seconds).padStart(2, "0");
+  const paddedMinutes = String(minutes).padStart(2, "0");
 
-  return `${minutes}:${seconds}`;
+  if (hours > 0) {
+    return `${hours}:${paddedMinutes}:${paddedSeconds}`;
+  } else {
+    return `${minutes}:${paddedSeconds}`;
+  }
 }
