@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { parseTime, formatDuration } from "../src/lib/time";
+import { parseTime, formatDuration, formatPace } from "../src/lib/time";
 
 // Testing parseTime
 describe("parseTime", () => {
@@ -60,5 +60,24 @@ describe("formatDuration", () => {
 
   it("convert parseTime(4, 28, 33) to 4:28:33", () => {
     expect(formatDuration(parseTime(4, 28, 33))).toBe("4:28:33");
+  });
+});
+
+// test formatPace
+describe("formatPace", () => {
+  it("convert 336/km to 5:36/km", () => {
+    expect(formatPace(336, "km")).toBe("5:36/km");
+  });
+
+  it("convert 336/mi to 9:01/mi", () => {
+    expect(formatPace(336, "mi")).toBe("9:01/mi");
+  });
+
+  it("convert 300/km to 5:00/km", () => {
+    expect(formatPace(300, "km")).toBe("5:00/km");
+  });
+
+  it("convert 300/mi to 8:03/mi", () => {
+    expect(formatPace(300, "mi")).toBe("8:03/mi");
   });
 });

@@ -84,21 +84,20 @@ What each file in `src/lib/` exports. Signatures are designed per task (T7); a m
 
 ```ts
 
-
 //units.ts - all distances in km
 FIVE_KM: number             // 5
 TEN_KM: number              // 10
 HALF_MARATHON_KM: number    // 21.0975
 MARATHON_KM: number         // 42.195
 KM_PER_MILE: number         // 1.609344
-convertKmToMile(kilmeters: number) : number
+type Unit = "km" | "mi";
+convertKmToMile(kilometers: number) : number
 convertMileToKm(miles: number) : number
 
 // time.ts
-type Unit = "km" | "mi";
-parseTime(h: number, m: number, s: number): number           // → seconds
-formatDuration(seconds: number): string                      // "h:mm:ss" or "mm:ss"
-formatPace(secondsPerKm: number, unit: Unit): string         // "m:ss /mi"
+parseTime(hours: number, minutes: number, seconds: number): number
+formatDuration(totalSeconds: number): string
+formatPace(secondsPerKm: number, unit: Unit): string
 
 // predict.ts
 predictTime(knownSec: number, knownKm: number, targetKm: number): number
@@ -180,7 +179,7 @@ race-pace-calculator/
 | Data flow  | components call `src/lib/`; lib never imports components | —                                   |
 
 **Tooling done:** Vite + React + TypeScript scaffold, GitHub Action CI, Oxlint, Prettier, CI
-**Modules done:** units.ts
+**Modules done:** units.ts, time.ts
 
 ## 5. Tasks
 
@@ -206,8 +205,8 @@ Done by Tue Nov 10, 2026. Each task is one commit and is finished only when its 
   - Styling: Tailwind, to practice Tailwind for bigger app
   - Tests: tests/ folder, included in tsconfig.app.json
 - [x] **T8** `units.ts`. _Verify:_ tests pass for 1 mi = 1.609344 km and marathon = 42.195 km.
-- [ ] **T9** `parseTime` + `formatDuration`. _Verify:_ (0, 28, 0) → 1680; 1680 → "28:00"; 16113 → "4:28:33"; round-trip test passes.
-- [ ] **T10** `formatPace`. _Verify:_ 336 s/km → "5:36 /km" and "9:01 /mi".
+- [x] **T9** `parseTime` + `formatDuration`. _Verify:_ (0, 28, 0) → 1680; 1680 → "28:00"; 16113 → "4:28:33"; round-trip test passes.
+- [x] **T10** `formatPace`. _Verify:_ 336s/km → "5:36/km" and "9:01/mi".
 - [ ] **T11** `predictTime` (FR-2). _Verify:_ all three predictions in the worked example match to the second.
 - [ ] **T12** `trainingZones` (FR-3). _Verify:_ all four zones match the worked example.
 - [ ] **T13** `evenSplits` (FR-4). _Verify:_ marathon in miles gives 27 splits, last is 0.22 mi, final cumulative time equals goal time.
