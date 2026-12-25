@@ -3,7 +3,7 @@ import { HALF_MARATHON_KM, MARATHON_KM, FIVE_KM, TEN_KM } from "../src/lib/units
 import { formatDuration } from "../src/lib/time";
 import { predictTime } from "../src/lib/predict";
 
-// Initial test
+// predictTime
 describe("predictTime", () => {
   it("predict 5K 1680s to 10K 58:23", () => {
     expect(formatDuration(predictTime(1680, FIVE_KM, TEN_KM))).toBe("58:23");

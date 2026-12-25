@@ -103,11 +103,16 @@ predictTime(knownSec: number, knownKm: number, targetKm: number): number
 
 // zones.ts
 // Approximates Daniels' VDOT paces for 25–35 min 5K times; no Long run zone (Daniels uses Easy pace)
+type Zone = {
+  name: string;
+  fastSecPerKm: number;
+  slowSecPerKm: number;
+};
 const ZONE_MULTIPLIERS = [
-  {name: "Interval", slowMult: 0.97, fastMult: 0.95},
-  {name: "Tempo", slowMult: 1.07, fastMult: 1.04},
-  {name: "Easy", slowMult: 1.33, fastMult: 1.25},
-]
+  { name: "Interval", fastMult: 0.95, slowMult: 0.97 },
+  { name: "Tempo", fastMult: 1.04, slowMult: 1.07 },
+  { name: "Easy", fastMult: 1.25, slowMult: 1.33 },
+];
 trainingZones(fiveKSec: number): Zone[]
 
 // splits.ts
