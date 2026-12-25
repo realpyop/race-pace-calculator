@@ -51,16 +51,16 @@ T_2 = T_1 \times \left(\frac{D_2}{D_1}\right)^{1.06}
 
 **Worked example (your first test values)** — input: 5K in 28:00 (1680 s).
 
-| Output                  | Expected            |
-| ----------------------- | ------------------- |
-| 5K pace                 | 5:36 /km · 9:01 /mi |
-| Predicted 10K           | 58:23               |
-| Predicted half marathon | 2:08:48             |
-| Predicted marathon      | 4:28:33             |
-| Interval zone           | 8:50 – 9:12 /mi     |
-| Tempo zone              | 9:44 – 10:06 /mi    |
-| Easy zone               | 11:16 – 12:37 /mi   |
-| Long run zone           | 11:43 – 13:04 /mi   |
+| Output                  | Expected          |
+| ----------------------- | ----------------- |
+| 5K pace                 | 5:36/km · 9:01/mi |
+| Predicted 10K           | 58:23             |
+| Predicted half marathon | 2:08:48           |
+| Predicted marathon      | 4:28:33           |
+| Interval zone           | 8:50 – 9:12/mi    |
+| Tempo zone              | 9:44 – 10:06/mi   |
+| Easy zone               | 11:16 – 12:37/mi  |
+| Long run zone           | 11:43 – 13:04/mi  |
 
 Riegel tends to be optimistic for beginners at the marathon, so the UI notes that predictions assume proper training for that distance.
 
@@ -100,6 +100,7 @@ formatDuration(totalSeconds: number): string
 formatPace(secondsPerKm: number, unit: Unit): string
 
 // predict.ts
+const RIEGEL_EXPONENT = 1.06 // fatigue added onto longer races
 predictTime(knownSec: number, knownKm: number, targetKm: number): number
 
 // zones.ts
