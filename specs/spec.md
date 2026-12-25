@@ -22,11 +22,11 @@ Each feature has an ID so commits, tests, and tasks can reference it.
 | ---- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | FR-1 | Race input          | User picks a distance (5K, 10K, half, marathon, or custom number + unit) and enters a time as h, m, s. Results update without a page reload. |
 | FR-2 | Race predictions    | Shows predicted time and pace for 5K, 10K, half, marathon. The input distance shows the user's actual time, labeled "your time".             |
-| FR-3 | Training pace zones | Shows Interval, Tempo, Easy, Long run as a pace range (fast–slow).                                                                           |
+| FR-3 | Training pace zones | Shows Interval, Tempo, Easy as a pace range (fast–slow), plus a note that long runs use Easy pace.                                           |
 | FR-4 | Goal race splits    | User picks a goal distance and goal time. Shows split number, split distance, cumulative time. Even pacing.                                  |
 | FR-5 | Unit toggle         | min/km vs min/mi toggle converts every pace on screen.                                                                                       |
 
-**Display formats:** times as `h:mm:ss` (or `mm:ss` under one hour); paces as `m:ss /mi` or `m:ss /km`. Round to the nearest second for display only.
+**Display formats:** times as `h:mm:ss` (or `mm:ss` under one hour); paces as `m:ss/mi` or `m:ss/km`. Round to the nearest second for display only.
 
 ### Domain rules
 
@@ -40,14 +40,13 @@ T_2 = T_1 \times \left(\frac{D_2}{D_1}\right)^{1.06}
 
 **Pace:** pace (s/km) = time (s) ÷ distance (km). Pace (s/mi) = pace (s/km) × 1.609344.
 
-**Training zones:** multipliers on the runner's 5K pace (predicted via Riegel if the input isn't a 5K). Above 1 means slower.
+**Training zones:** multipliers on the runner's 5K pace (predicted via Riegel if the input isn't a 5K). Above 1 means slower. The multipliers approximate Jack Daniels' VDOT training paces (Daniels & Gilbert, 1979, _Oxygen Power_; zone percentages from _Daniels' Running Formula_) for 5K times of 25–35 min, the beginner range. Daniels runs long runs at Easy pace, so there is no separate long-run zone.
 
 | Zone     | 5K-pace multiplier (fast–slow) |
 | -------- | ------------------------------ |
-| Interval | 0.98 – 1.02                    |
-| Tempo    | 1.08 – 1.12                    |
-| Easy     | 1.25 – 1.40                    |
-| Long run | 1.30 – 1.45                    |
+| Interval | 0.95 – 0.97                    |
+| Tempo    | 1.04 – 1.07                    |
+| Easy     | 1.25 – 1.33                    |
 
 **Worked example (your first test values)** — input: 5K in 28:00 (1680 s).
 
@@ -57,10 +56,9 @@ T_2 = T_1 \times \left(\frac{D_2}{D_1}\right)^{1.06}
 | Predicted 10K           | 58:23             |
 | Predicted half marathon | 2:08:48           |
 | Predicted marathon      | 4:28:33           |
-| Interval zone           | 8:50 – 9:12/mi    |
-| Tempo zone              | 9:44 – 10:06/mi   |
-| Easy zone               | 11:16 – 12:37/mi  |
-| Long run zone           | 11:43 – 13:04/mi  |
+| Interval zone           | 8:34 – 8:45/mi    |
+| Tempo zone              | 9:22 – 9:39/mi    |
+| Easy zone               | 11:16 – 11:59/mi  |
 
 Riegel tends to be optimistic for beginners at the marathon, so the UI notes that predictions assume proper training for that distance.
 
@@ -104,7 +102,12 @@ const RIEGEL_EXPONENT = 1.06 // fatigue added onto longer races
 predictTime(knownSec: number, knownKm: number, targetKm: number): number
 
 // zones.ts
-type Zone = { name: string; fastSecPerKm: number; slowSecPerKm: number };
+// Approximates Daniels' VDOT paces for 25–35 min 5K times; no Long run zone (Daniels uses Easy pace)
+const ZONE_MULTIPLIERS = [
+  {name: "Interval", slowMult: 0.97, fastMult: 0.95},
+  {name: "Tempo", slowMult: 1.07, fastMult: 1.04},
+  {name: "Easy", slowMult: 1.33, fastMult: 1.25},
+]
 trainingZones(fiveKSec: number): Zone[]
 
 // splits.ts
@@ -146,7 +149,7 @@ validateRaceInput(h: number, m: number, s: number, km: number): Result
 - Backend, database, user accounts, saved history
 - Heart-rate zones, elevation, weather, or temperature adjustments
 - Offline mode, installable app, multiple languages
-- VDOT tables (unless chosen in T7)
+- Full VDOT equations (planned v2 upgrade; v1 approximates them with multipliers)
 
 ## 4. Current state
 
@@ -198,7 +201,8 @@ Done by Tue Nov 10, 2026. Each task is one commit and is finished only when its 
 **Core logic, test-first (Oct 28 – Nov 1)**
 
 - [x] **T7** Decide the open questions below and record answers here. _Verify:_ every question has an answer.
-  - Zone model: 5K-pace multipliers, because the test value are already defined, VDOT if you want to explore further
+  - Zone model: 5K-pace multipliers, calibrated against Daniels' VDOT paces for 25–35 min 5Ks (simple to implement and test); full VDOT equations are a v2 upgrade
+  - Long run zone: dropped, because Daniels runs long runs at Easy pace; the UI notes this instead
   - Interface contract: Design my own, to learn the in and out of front end designing
   - Split length: Fixed, introduce more data mean more edge case so for now fixed is good
   - Default unit: Minute/mile, audience gravitate toward US
@@ -208,8 +212,8 @@ Done by Tue Nov 10, 2026. Each task is one commit and is finished only when its 
 - [x] **T8** `units.ts`. _Verify:_ tests pass for 1 mi = 1.609344 km and marathon = 42.195 km.
 - [x] **T9** `parseTime` + `formatDuration`. _Verify:_ (0, 28, 0) → 1680; 1680 → "28:00"; 16113 → "4:28:33"; round-trip test passes.
 - [x] **T10** `formatPace`. _Verify:_ 336s/km → "5:36/km" and "9:01/mi".
-- [ ] **T11** `predictTime` (FR-2). _Verify:_ all three predictions in the worked example match to the second.
-- [ ] **T12** `trainingZones` (FR-3). _Verify:_ all four zones match the worked example.
+- [x] **T11** `predictTime` (FR-2). _Verify:_ all three predictions in the worked example match to the second.
+- [ ] **T12** `trainingZones` (FR-3). _Verify:_ all three zones match the worked example.
 - [ ] **T13** `evenSplits` (FR-4). _Verify:_ marathon in miles gives 27 splits, last is 0.22 mi, final cumulative time equals goal time.
 - [ ] **T14** `validateRaceInput`. _Verify:_ one passing test per Validation row.
 
@@ -217,7 +221,7 @@ Done by Tue Nov 10, 2026. Each task is one commit and is finished only when its 
 
 - [ ] **T15** RaceInput form (FR-1). _Verify:_ entering 5K / 28:00 updates results with no reload; bad input shows its message.
 - [ ] **T16** Predictions view (FR-2). _Verify:_ shows 58:23 / 2:08:48 / 4:28:33; the 5K row says "your time".
-- [ ] **T17** Zones view (FR-3). _Verify:_ four ranges match the worked example.
+- [ ] **T17** Zones view (FR-3). _Verify:_ three ranges and the long-run note match the worked example.
 - [ ] **T18** Splits view (FR-4). _Verify:_ last row's cumulative time equals the goal time.
 - [ ] **T19** Unit toggle (FR-5). _Verify:_ every pace on screen switches units.
 - [ ] **T20** Responsive layout. _Verify:_ no horizontal scroll at 375px in browser dev tools.
