@@ -120,8 +120,8 @@ type Split = { splitNumber: number; distanceKm: number; cumulativeKm:number; cum
 evenSplits(goalSec: number, goalKm: number, splitKm: number): Split[]
 
 // validate.ts
-type Result = { ok: true } | { ok: false; message: string };
-validateRaceInput(h: number, m: number, s: number, km: number): Result
+type ValidationResult = { ok: true } | { ok: false; message: string };
+validateRaceInput(hours: number, minutes: number, seconds: number, km: number): ValidationResult
 ```
 
 ### Definition of done
@@ -219,7 +219,7 @@ Done by Tue Nov 10, 2026. Each task is one commit and is finished only when its 
 - [x] **T10** `formatPace`. _Verify:_ 336s/km → "5:36/km" and "9:01/mi".
 - [x] **T11** `predictTime` (FR-2). _Verify:_ all three predictions in the worked example match to the second.
 - [x] **T12** `trainingZones` (FR-3). _Verify:_ all three zones match the worked example.
-- [ ] **T13** `evenSplits` (FR-4). _Verify:_ marathon in miles gives 27 splits, last is 0.22 mi, final cumulative time equals goal time.
+- [x] **T13** `evenSplits` (FR-4). _Verify:_ marathon in miles gives 27 splits, last is 0.22 mi, final cumulative time equals goal time.
 - [ ] **T14** `validateRaceInput`. _Verify:_ one passing test per Validation row.
 
 **UI (Nov 2 – Nov 6)**
