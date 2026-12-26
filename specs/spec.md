@@ -116,7 +116,7 @@ const ZONE_MULTIPLIERS = [
 trainingZones(fiveKSec: number): Zone[]
 
 // splits.ts
-type Split = { index: number; distanceKm: number; cumulativeSec: number };
+type Split = { splitNumber: number; distanceKm: number; cumulativeKm:number; cumulativeSec: number };
 evenSplits(goalSec: number, goalKm: number, splitKm: number): Split[]
 
 // validate.ts
@@ -218,7 +218,7 @@ Done by Tue Nov 10, 2026. Each task is one commit and is finished only when its 
 - [x] **T9** `parseTime` + `formatDuration`. _Verify:_ (0, 28, 0) → 1680; 1680 → "28:00"; 16113 → "4:28:33"; round-trip test passes.
 - [x] **T10** `formatPace`. _Verify:_ 336s/km → "5:36/km" and "9:01/mi".
 - [x] **T11** `predictTime` (FR-2). _Verify:_ all three predictions in the worked example match to the second.
-- [ ] **T12** `trainingZones` (FR-3). _Verify:_ all three zones match the worked example.
+- [x] **T12** `trainingZones` (FR-3). _Verify:_ all three zones match the worked example.
 - [ ] **T13** `evenSplits` (FR-4). _Verify:_ marathon in miles gives 27 splits, last is 0.22 mi, final cumulative time equals goal time.
 - [ ] **T14** `validateRaceInput`. _Verify:_ one passing test per Validation row.
 
