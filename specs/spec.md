@@ -188,7 +188,7 @@ race-pace-calculator/
 | Data flow  | components call `src/lib/`; lib never imports components | —                                   |
 
 **Tooling done:** Vite + React + TypeScript scaffold, GitHub Action CI, Oxlint, Prettier, CI
-**Modules done:** units.ts, time.ts
+**Modules done:** units.ts, time.ts, predict.ts, splits.ts, zones.ts, validate.ts
 
 ## 5. Tasks
 
@@ -220,7 +220,7 @@ Done by Tue Nov 10, 2026. Each task is one commit and is finished only when its 
 - [x] **T11** `predictTime` (FR-2). _Verify:_ all three predictions in the worked example match to the second.
 - [x] **T12** `trainingZones` (FR-3). _Verify:_ all three zones match the worked example.
 - [x] **T13** `evenSplits` (FR-4). _Verify:_ marathon in miles gives 27 splits, last is 0.22 mi, final cumulative time equals goal time.
-- [ ] **T14** `validateRaceInput`. _Verify:_ one passing test per Validation row.
+- [x] **T14** `validateRaceInput`. _Verify:_ one passing test per Validation row.
 
 **UI (Nov 2 – Nov 6)**
 
