@@ -1,4 +1,4 @@
-import { FIVE_KM, TEN_KM, MARATHON_KM, HALF_MARATHON_KM } from "../lib/units";
+import { RACES } from "../lib/units";
 import type { Unit } from "../lib/units";
 
 type RaceInputProps = {
@@ -49,10 +49,11 @@ export function RaceInput(props: RaceInputProps) {
       <label>
         Distance:
         <select value={props.distanceKm} onChange={(e) => props.onDistanceChange(e.target.value)}>
-          <option value={FIVE_KM}> 5K </option>
-          <option value={TEN_KM}> 10K </option>
-          <option value={HALF_MARATHON_KM}> HALF MARATHON</option>
-          <option value={MARATHON_KM}> MARATHON</option>
+          {RACES.map((race) => (
+            <option key={race.label} value={race.label}>
+              {race.label}
+            </option>
+          ))}
           <option value="custom">Custom</option>
         </select>
         {props.distanceKm === "custom" && (

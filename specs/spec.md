@@ -214,6 +214,7 @@ Done by Tue Nov 10, 2026. Each task is one commit and is finished only when its 
   - Goal time default: Prefill, beginner usually doesn't know how to set goal so a prefill is good
   - Styling: Tailwind, to practice Tailwind for bigger app
   - Tests: tests/ folder, included in tsconfig.app.json
+  - Component tests: deffered to the next prodject, v1 uses the manual UI checklist + build check in CI
 - [x] **T8** `units.ts`. _Verify:_ tests pass for 1 mi = 1.609344 km and marathon = 42.195 km.
 - [x] **T9** `parseTime` + `formatDuration`. _Verify:_ (0, 28, 0) → 1680; 1680 → "28:00"; 16113 → "4:28:33"; round-trip test passes.
 - [x] **T10** `formatPace`. _Verify:_ 336s/km → "5:36/km" and "9:01/mi".

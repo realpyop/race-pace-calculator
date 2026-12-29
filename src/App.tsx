@@ -5,6 +5,7 @@ import type { Unit } from "./lib/units";
 import { parseTime, formatDuration } from "./lib/time";
 import { validateRaceInput } from "./lib/validate";
 import { RaceInput } from "./components/RaceInput";
+import { Predictions } from "./components/Predictions";
 
 function App() {
   // TIME
@@ -32,6 +33,7 @@ function App() {
     }
   }
   const result = validateRaceInput(h, m, s, distance);
+  const totalSec = parseTime(h, m, s);
 
   return (
     <main>
@@ -53,8 +55,10 @@ function App() {
       <br />
       {result.ok ? (
         <>
-          <p> Your time: {formatDuration(parseTime(h, m, s))}</p>
+          <p> Your time: {formatDuration(totalSec)}</p>
           <p> Your distace: {distance.toFixed(2)} KM </p>
+          <Predictions runnerTimeSec={totalSec} runnerDistanceKm={distance} />
+          <p>Predictions assume you've trained for that distance.</p>
         </>
       ) : (
         <p>{result.message}</p>

@@ -6,6 +6,13 @@ export const MARATHON_KM = 42.195;
 export const KM_PER_MILE = 1.609344;
 export type Unit = "km" | "mi";
 
+export const RACES = [
+  { label: "5K", km: FIVE_KM },
+  { label: "10K", km: TEN_KM },
+  { label: "HALF MARATHON", km: HALF_MARATHON_KM },
+  { label: "MARATHON", km: MARATHON_KM },
+];
+
 // ----Conversion--------------------------
 export function convertKmToMile(kilometers: number): number {
   return kilometers / KM_PER_MILE;
