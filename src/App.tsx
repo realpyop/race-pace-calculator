@@ -9,6 +9,7 @@ import { predictTime } from "./lib/predict";
 import { RaceInput } from "./components/RaceInput";
 import { Predictions } from "./components/Predictions";
 import { Zones } from "./components/Zones";
+import { Splits } from "./components/Splits";
 
 function App() {
   // TIME
@@ -67,6 +68,7 @@ function App() {
           <p>Predictions assume you've trained for that distance.</p>
           <Zones runner5kSec={runner5kSec} />
           <p>Long Run: use Easy Run pace</p>
+          <Splits runnerTimeSec={totalSec} runnerDistanceKm={distance} />
         </>
       ) : (
         <p>{result.message}</p>
