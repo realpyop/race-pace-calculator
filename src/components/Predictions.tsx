@@ -12,9 +12,9 @@ export function Predictions(props: PredictionsProps) {
     <table>
       <thead>
         <tr>
-          <tr>Race</tr>
-          <tr>Time</tr>
-          <tr>Pace</tr>
+          <th>Race</th>
+          <th>Time</th>
+          <th>Pace</th>
         </tr>
       </thead>
       <tbody>

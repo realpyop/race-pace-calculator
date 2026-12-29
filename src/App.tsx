@@ -4,8 +4,11 @@ import { convertMileToKm, FIVE_KM } from "./lib/units";
 import type { Unit } from "./lib/units";
 import { parseTime, formatDuration } from "./lib/time";
 import { validateRaceInput } from "./lib/validate";
+import { predictTime } from "./lib/predict";
+
 import { RaceInput } from "./components/RaceInput";
 import { Predictions } from "./components/Predictions";
+import { Zones } from "./components/Zones";
 
 function App() {
   // TIME
@@ -32,8 +35,11 @@ function App() {
       distance = Number(customDistance);
     }
   }
+
+  // Constants for other components
   const result = validateRaceInput(h, m, s, distance);
   const totalSec = parseTime(h, m, s);
+  const runner5kSec = predictTime(totalSec, distance, FIVE_KM);
 
   return (
     <main>
@@ -59,6 +65,8 @@ function App() {
           <p> Your distace: {distance.toFixed(2)} KM </p>
           <Predictions runnerTimeSec={totalSec} runnerDistanceKm={distance} />
           <p>Predictions assume you've trained for that distance.</p>
+          <Zones runner5kSec={runner5kSec} />
+          <p>Long Run: use Easy Run pace</p>
         </>
       ) : (
         <p>{result.message}</p>
