@@ -23,7 +23,7 @@ Each feature has an ID so commits, tests, and tasks can reference it.
 | FR-1 | Race input          | User picks a distance (5K, 10K, half, marathon, or custom number + unit) and enters a time as h, m, s. Results update without a page reload. |
 | FR-2 | Race predictions    | Shows predicted time and pace for 5K, 10K, half, marathon. The input distance shows the user's actual time, labeled "your time".             |
 | FR-3 | Training pace zones | Shows Interval, Tempo, Easy as a pace range (fast–slow), plus a note that long runs use Easy pace.                                           |
-| FR-4 | Goal race splits    | User picks a goal distance and goal time. Shows split number, split distance, cumulative time. Even pacing.                                  |
+| FR-4 | Goal race splits    | User picks a goal distance and goal time. Shows split number, distance covered so far, cumulative time. Even pacing.                         |
 | FR-5 | Unit toggle         | min/km vs min/mi toggle converts every pace on screen.                                                                                       |
 
 **Display formats:** times as `h:mm:ss` (or `mm:ss` under one hour); paces as `m:ss/mi` or `m:ss/km`. Round to the nearest second for display only.

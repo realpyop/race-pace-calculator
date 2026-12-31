@@ -69,11 +69,11 @@ function App() {
           <UnitToggle unit={displayUnit} onUnitChange={setDisplayUnit} />
           <p> Your time: {formatDuration(totalSec)}</p>
           <p> Your distace: {distance.toFixed(2)} KM </p>
-          <Predictions runnerTimeSec={totalSec} runnerDistanceKm={distance} />
+          <Predictions runnerTimeSec={totalSec} runnerDistanceKm={distance} unit={displayUnit} />
           <p>Predictions assume you've trained for that distance.</p>
-          <Zones runner5kSec={runner5kSec} />
+          <Zones runner5kSec={runner5kSec} unit={displayUnit} />
           <p>Long Run: use Easy Run pace</p>
-          <Splits runnerTimeSec={totalSec} runnerDistanceKm={distance} />
+          <Splits runnerTimeSec={totalSec} runnerDistanceKm={distance} unit={displayUnit} />
         </>
       ) : (
         <p>{result.message}</p>

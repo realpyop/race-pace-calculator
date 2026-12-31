@@ -4,10 +4,12 @@ import { predictTime } from "../lib/predict";
 import { formatDuration, parseTime } from "../lib/time";
 import { validateRaceInput, type ValidationResult } from "../lib/validate";
 import { evenSplits } from "../lib/splits";
+import type { Unit } from "../lib/units";
 
 type SplitsProps = {
   runnerTimeSec: number;
   runnerDistanceKm: number;
+  unit: Unit;
 };
 
 export function Splits(props: SplitsProps) {
@@ -29,6 +31,8 @@ export function Splits(props: SplitsProps) {
   const goalSec = usingPrediction
     ? predictSec
     : parseTime(Number(goalHours), Number(goalMinutes), Number(goalSeconds));
+
+  const splitKm = props.unit === "mi" ? KM_PER_MILE : 1;
 
   return (
     <>
@@ -80,10 +84,16 @@ export function Splits(props: SplitsProps) {
             </tr>
           </thead>
           <tbody>
-            {evenSplits(goalSec, Number(goalKm), KM_PER_MILE).map((split) => (
+            {evenSplits(goalSec, Number(goalKm), splitKm).map((split) => (
               <tr key={split.splitNumber}>
                 <td>{split.splitNumber}</td>
-                <td>{convertKmToMile(split.cumulativeKm).toFixed(2)}</td>
+                <td>
+                  {(props.unit === "mi"
+                    ? convertKmToMile(split.cumulativeKm)
+                    : split.cumulativeKm
+                  ).toFixed(2)}{" "}
+                  {props.unit}
+                </td>
                 <td>{formatDuration(split.cumulativeSec)}</td>
               </tr>
             ))}

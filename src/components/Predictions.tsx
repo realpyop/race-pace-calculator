@@ -1,10 +1,12 @@
 import { predictTime } from "../lib/predict";
 import { formatDuration, formatPace } from "../lib/time";
 import { RACES } from "../lib/units";
+import type { Unit } from "../lib/units";
 
 type PredictionsProps = {
   runnerTimeSec: number;
   runnerDistanceKm: number;
+  unit: Unit;
 };
 
 export function Predictions(props: PredictionsProps) {
@@ -28,7 +30,7 @@ export function Predictions(props: PredictionsProps) {
                 {formatDuration(time)}
                 {race.km === props.runnerDistanceKm && " (your time)"}
               </td>
-              <td>{formatPace(pace, "mi")}</td>
+              <td>{formatPace(pace, props.unit)}</td>
             </tr>
           );
         })}

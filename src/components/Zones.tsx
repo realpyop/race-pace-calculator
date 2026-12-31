@@ -1,8 +1,10 @@
 import { formatPace } from "../lib/time";
 import { trainingZones } from "../lib/zones";
+import type { Unit } from "../lib/units";
 
 type ZonesProps = {
   runner5kSec: number;
+  unit: Unit;
 };
 
 export function Zones(props: ZonesProps) {
@@ -20,7 +22,8 @@ export function Zones(props: ZonesProps) {
             <tr key={zone.name}>
               <td>{zone.name}</td>
               <td>
-                {formatPace(zone.fastSecPerKm, "mi")} - {formatPace(zone.slowSecPerKm, "mi")}
+                {formatPace(zone.fastSecPerKm, props.unit)} -{" "}
+                {formatPace(zone.slowSecPerKm, props.unit)}
               </td>
             </tr>
           ))}
