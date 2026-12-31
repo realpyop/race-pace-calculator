@@ -50,7 +50,7 @@ export function RaceInput(props: RaceInputProps) {
         Distance:
         <select value={props.distanceKm} onChange={(e) => props.onDistanceChange(e.target.value)}>
           {RACES.map((race) => (
-            <option key={race.label} value={race.label}>
+            <option key={race.label} value={race.km}>
               {race.label}
             </option>
           ))}

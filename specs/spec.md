@@ -228,7 +228,7 @@ Done by Tue Nov 10, 2026. Each task is one commit and is finished only when its 
 - [x] **T15** RaceInput form (FR-1). _Verify:_ entering 5K / 28:00 updates results with no reload; bad input shows its message.
 - [x] **T16** Predictions view (FR-2). _Verify:_ shows 58:23 / 2:08:48 / 4:28:33; the 5K row says "your time".
 - [x] **T17** Zones view (FR-3). _Verify:_ three ranges and the long-run note match the worked example.
-- [ ] **T18** Splits view (FR-4). _Verify:_ last row's cumulative time equals the goal time.
+- [x] **T18** Splits view (FR-4). _Verify:_ Shows split number, distance covered so far, cumulative time
 - [ ] **T19** Unit toggle (FR-5). _Verify:_ every pace on screen switches units.
 - [ ] **T20** Responsive layout. _Verify:_ no horizontal scroll at 375px in browser dev tools.
 

@@ -10,6 +10,7 @@ import { RaceInput } from "./components/RaceInput";
 import { Predictions } from "./components/Predictions";
 import { Zones } from "./components/Zones";
 import { Splits } from "./components/Splits";
+import { UnitToggle } from "./components/UnitToggle";
 
 function App() {
   // TIME
@@ -37,6 +38,9 @@ function App() {
     }
   }
 
+  // DISPLAY UNIT BUTTON
+  const [displayUnit, setDisplayUnit] = useState<Unit>("mi");
+
   // Constants for other components
   const result = validateRaceInput(h, m, s, distance);
   const totalSec = parseTime(h, m, s);
@@ -62,6 +66,7 @@ function App() {
       <br />
       {result.ok ? (
         <>
+          <UnitToggle unit={displayUnit} onUnitChange={setDisplayUnit} />
           <p> Your time: {formatDuration(totalSec)}</p>
           <p> Your distace: {distance.toFixed(2)} KM </p>
           <Predictions runnerTimeSec={totalSec} runnerDistanceKm={distance} />
